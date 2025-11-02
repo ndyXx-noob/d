@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thư viện ảnh có thể truy cập</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+
+    h1 {
+      margin-top: 20px;
+      color: #333;
+    }
+
+    #image {
+      width: 600px;
+      height: 350px;
+      border: 3px solid #555;
+      margin: 20px auto;
+      background-color: #ddd;
+      background-size: cover;
+      background-position: center;
+      line-height: 350px;
+      color: #333;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .preview {
+      width: 120px;
+      height: 80px;
+      margin: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.3s, border 0.3s;
+    }
+
+    .preview:hover, .preview:focus {
+      border: 2px solid #666;
+      transform: scale(1.1);
+      outline: none;
+    }
+  </style>
+</head>
+<body onload="addTabFocus()">
+
+  <h1>Thư viện ảnh có thể truy cập</h1>
+  <h2>Di chuột hoặc dùng phím Tab để xem ảnh</h2>
+
+  <div id="image">
+    Di chuột hoặc dùng phím Tab để xem ảnh ở đây.
+  </div>
+
+  <!-- Sáu hình ảnh -->
+  <img class="preview" src="https://picsum.photos/id/1003/600/350"
+       alt="Phong cảnh núi non hùng vĩ"
+       onmouseover="upDate(this)"
+       onmouseout="unDo()"
+       onfocus="upDate(this)"
+       onblur="unDo()">
+
+  <img class="preview" src="https://picsum.photos/id/1015/600/350"
+       alt="Dòng sông trong thung lũng"
+       onmouseover="upDate(this)"
+       onmouseout="unDo()"
+       onfocus="upDate(this)"
+       onblur="unDo()">
+
+  <img class="preview" src="https://picsum.photos/id/1025/600/350"
+       alt="Chú chó đáng yêu đang nhìn lên"
+       onmouseover="upDate(this)"
+       onmouseout="unDo()"
+       onfocus="upDate(this)"
+       onblur="unDo()">
+
+  <img class="preview" src="https://picsum.photos/id/1035/600/350"
+       alt="Cánh đồng xanh bát ngát"
+       onmouseover="upDate(this)"
+       onmouseout="unDo()"
+       onfocus="upDate(this)"
+       onblur="unDo()">
+
+  <img class="preview" src="https://picsum.photos/id/1041/600/350"
+       alt="Hoàng hôn bên bờ biển"
+       onmouseover="upDate(this)"
+       onmouseout="unDo()"
+       onfocus="upDate(this)"
+       onblur="unDo()">
+
+  <img class="preview" src="https://picsum.photos/id/1050/600/350"
+       alt="Thành phố về đêm với ánh đèn"
+       onmouseover="upDate(this)"
+       onmouseout="unDo()"
+       onfocus="upDate(this)"
+       onblur="unDo()">
+
+  <script>
+    // Khi người dùng di chuột hoặc focus vào ảnh
+    function upDate(previewPic) {
+      console.log("Hover/Focus on:", previewPic.alt);
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      imageDiv.innerHTML = previewPic.alt;
+    }
+
+    // Khi người dùng rời chuột hoặc blur khỏi ảnh
+    function unDo() {
+      console.log("Mouse out or blur event triggered");
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('')";
+      imageDiv.innerHTML = "Di chuột hoặc dùng phím Tab để xem ảnh ở đây.";
+    }
+
+    // Khi trang tải xong, thêm tabindex cho các ảnh
+    function addTabFocus() {
+      console.log("Trang đã tải xong - thêm tabindex cho ảnh");
+      const images = document.querySelectorAll(".preview");
+      for (let i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+      }
+    }
+  </script>
+
+</body>
+</html>
